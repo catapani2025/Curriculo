@@ -8,17 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <!-- Hidden SVG filter for liquid border effect -->
-  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-    <defs>
-      <filter id="liquid-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-        <feTurbulence id="ft" type="fractalNoise" baseFrequency="0.018 0.025" numOctaves="3" seed="5" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
-        <feComposite in="displaced" in2="SourceGraphic" operator="atop"/>
-      </filter>
-    </defs>
-  </svg>
-
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -73,7 +62,7 @@
     }
     #mesh-bg canvas { width: 100%; height: 100%; display: block; }
 
-    /* Per-card ShapeBlur glare overlay */
+    /* Per-card ShapeBlur glare overlay (apenas brilho, sem distorção) */
     .card-glare-canvas {
       position: absolute;
       inset: 0;
@@ -112,13 +101,15 @@
     .reveal[data-delay="3"] { transition-delay: 0.34s; }
     .reveal[data-delay="4"] { transition-delay: 0.46s; }
 
-    /* LIQUID HOVER */
-    .liquid-card {
-      will-change: filter, transform;
-      transition: filter 0.5s ease, transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
+    /* Cards - hover normal sem distorção líquida (apenas elevação e borda) */
+    .exp-card, .proj-card, .card-base {
+      will-change: transform;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s;
     }
-    .liquid-card.is-liquid {
-      filter: url(#liquid-filter);
+    .exp-card:hover, .proj-card:hover, .card-base:hover {
+      transform: translateY(-2px);
+      border-color: rgba(61,229,192,0.35);
+      box-shadow: 0 16px 32px var(--shadow);
     }
 
     /* LAYOUT WRAPPER */
@@ -222,11 +213,6 @@
       background:linear-gradient(135deg,var(--glare-wash),transparent 55%);
       pointer-events:none;
     }
-    .exp-card:hover {
-      border-color: rgba(61,229,192,.28);
-      box-shadow: 0 16px 40px var(--shadow);
-      transform: translateY(-2px);
-    }
 
     .exp-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.6rem; flex-wrap:wrap; }
     .exp-role { font-family: 'Poppins', sans-serif; font-size:1rem; font-weight:700; color:#fff; }
@@ -246,11 +232,6 @@
       cursor: default;
       position: relative;
       overflow: hidden;
-    }
-    .proj-card:hover {
-      border-color: rgba(74,158,255,.35);
-      box-shadow: 0 12px 30px var(--shadow);
-      transform: translateY(-3px);
     }
     .proj-icon { width:38px; height:38px; border-radius:12px; background:var(--proj-icon-bg); border:1px solid var(--proj-icon-border); display:flex; align-items:center; justify-content:center; font-size:.9rem; color:var(--blue); margin-bottom:.8rem; }
     .proj-title { font-family: 'Poppins', sans-serif; font-size:.9rem; font-weight:700; color:#fff; margin-bottom:.4rem; }
@@ -334,7 +315,7 @@
 
 <div class="wrapper">
 
-  <!-- HERO - sem links -->
+  <!-- HERO -->
   <section class="hero-section">
     <div class="hero-inner">
       <div class="hero-avatar reveal">AC</div>
@@ -357,7 +338,7 @@
     </div>
     <div class="exp-list">
 
-      <div class="exp-card liquid-card glare-card reveal" data-delay="1">
+      <div class="exp-card glare-card reveal" data-delay="1">
         <div class="exp-header">
           <div>
             <p class="exp-role">Analista de TI</p>
@@ -367,20 +348,10 @@
         </div>
         <p class="exp-desc">Suporte técnico N1 e N2, administração de usuários e GPOs via Active Directory, gerenciamento de ambientes Windows Server e conexões VPN. Manutenção contínua do sistema CRM, garantindo integridade dos dados e disponibilidade da plataforma.</p>
         <div class="exp-highlight"><strong>Projeto Destaque:</strong> Estudo técnico de redes com mapas de calor para identificar zonas mortas, mapeamento de Access Points e entrega de modelo 3D com soluções estratégicas de cobertura Wi-Fi.</div>
-         <div class="exp-highlight"><strong>Projeto Destaque:</strong> Painel de Links e Central de T.I: Desenvolvimento e implementação em produção
-de uma plataforma web integrada focada na centralização de acessos e capacitação corpo
-rativa. O projeto consistiu na criação de um Painel de Links estruturado por categorias
-para otimizar a rotina operacional da equipe, em conjunto com um Painel de T.I restrito
-para o treinamento de novos colaboradores e jovens aprendizes através de tutoriais e doc
-umentos de suporte. A solução conta com um sistema de autenticação segura em duas
-etapas com envio automático de códigos via EmailJS, registro de logs de acessos, manipu
-lação dinâmica do DOM e interface responsiva com design moderno em glassmorphism e
-animações fluidas via GSAP, digitalizando processos para gerar ganho imediato de produ
-tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa.</div>
+        <div class="exp-highlight"><strong>Projeto Destaque:</strong> Painel de Links e Central de T.I: Desenvolvimento e implementação em produção de uma plataforma web integrada focada na centralização de acessos e capacitação corporativa. O projeto consistiu na criação de um Painel de Links estruturado por categorias para otimizar a rotina operacional da equipe, em conjunto com um Painel de T.I restrito para o treinamento de novos colaboradores e jovens aprendizes através de tutoriais e documentos de suporte. A solução conta com um sistema de autenticação segura em duas etapas com envio automático de códigos via EmailJS, registro de logs de acessos, manipulação dinâmica do DOM e interface responsiva com design moderno em glassmorphism e animações fluidas via GSAP, digitalizando processos para gerar ganho imediato de produtividade e consolidar a ferramenta como o canal oficial de onboarding da empresa.</div>
       </div>
-      
 
-      <div class="exp-card liquid-card glare-card reveal" data-delay="2">
+      <div class="exp-card glare-card reveal" data-delay="2">
         <div class="exp-header">
           <div>
             <p class="exp-role">Estagiário de TI</p>
@@ -403,21 +374,21 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
     </div>
     <div class="proj-grid">
 
-      <div class="proj-card liquid-card glare-card reveal" data-delay="1">
+      <div class="proj-card glare-card reveal" data-delay="1">
         <div class="proj-icon"><i class="fa-solid fa-graduation-cap"></i></div>
         <p class="proj-title">NIVO Academy</p>
         <p class="proj-desc">Plataforma de educação digital gratuita com autenticação, painel do aluno, catálogo de cursos, sistema de conquistas e perfis customizáveis. Foco em UX e responsividade.</p>
         <div class="proj-stack"><span class="proj-tag">HTML5</span><span class="proj-tag">JavaScript</span><span class="proj-tag">CSS Vars</span><span class="proj-tag">GitHub</span></div>
       </div>
 
-      <div class="proj-card liquid-card glare-card reveal" data-delay="2">
+      <div class="proj-card glare-card reveal" data-delay="2">
         <div class="proj-icon"><i class="fa-solid fa-robot"></i></div>
         <p class="proj-title">Lê – Agente Design</p>
         <p class="proj-desc">App web com agentes de IA para gerar banners de redes sociais e hashtags a partir de briefings em linguagem natural. Polling assíncrono, chat de conversação e prompts recomendados.</p>
         <div class="proj-stack"><span class="proj-tag">Node.js</span><span class="proj-tag">Base44</span><span class="proj-tag">AI Agents</span><span class="proj-tag">Async</span></div>
       </div>
 
-      <div class="proj-card liquid-card glare-card reveal" data-delay="3">
+      <div class="proj-card glare-card reveal" data-delay="3">
         <div class="proj-icon"><i class="fa-brands fa-java"></i></div>
         <p class="proj-title">API de Inventário</p>
         <p class="proj-desc">API REST para gerenciamento de categorias e itens com CRUD completo, validações, tratamento de erros e relacionamento One-to-Many via JPA + PostgreSQL.</p>
@@ -476,7 +447,7 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
       <div class="section-line"></div>
     </div>
     <div class="exp-list">
-      <div class="exp-card liquid-card glare-card reveal" data-delay="1">
+      <div class="exp-card glare-card reveal" data-delay="1">
         <div class="exp-header">
           <div>
             <p class="exp-role">Sistemas de Informação</p>
@@ -510,7 +481,7 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
     </div>
   </section>
 
-  <!-- CONTATO - Última seção -->
+  <!-- CONTATO -->
   <section class="page-section">
     <div class="section-header reveal">
       <span class="section-num">06</span>
@@ -526,7 +497,7 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
     </div>
   </section>
 
-  <!-- Disponibilidade - Fora do box de contato, no rodapé -->
+  <!-- Disponibilidade -->
   <div class="availability-footer reveal" data-delay="1">
     <i class="fa-solid fa-briefcase"></i> Disponível para oportunidades · Presencial em São Paulo ou Remoto
   </div>
@@ -534,7 +505,7 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
 </div>
 
 <script>
-// AURORA MESH BACKGROUND
+// AURORA MESH BACKGROUND (GL)
 (function() {
   const canvas = document.getElementById('mesh-canvas');
   const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
@@ -572,7 +543,7 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
   requestAnimationFrame(draw);
 })();
 
-// PER-CARD GLARE CANVAS (ShapeBlur effect)
+// PER-CARD GLARE CANVAS (apenas brilho suave, sem distorção)
 (function(){
   function rr(c,x,y,w,h,r){
     c.beginPath();
@@ -587,26 +558,26 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
     ctx.clearRect(0, 0, W, H);
     const r = Math.min(W, H) * 0.055;
     ctx.save();
-    ctx.shadowColor = 'rgba(255,255,255,0.45)';
-    ctx.shadowBlur  = 14;
+    ctx.shadowColor = 'rgba(255,255,255,0.35)';
+    ctx.shadowBlur  = 12;
     rr(ctx, 1, 1, W-2, H-2, r);
-    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-    ctx.lineWidth   = 1.5;
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth   = 1.2;
     ctx.stroke();
     ctx.restore();
     ctx.save();
     rr(ctx, 0, 0, W, H, r);
     ctx.clip();
-    const radius = Math.max(W, H) * 0.65;
+    const radius = Math.max(W, H) * 0.7;
     const grd = ctx.createRadialGradient(mx, my, 0, mx, my, radius);
-    grd.addColorStop(0,   'rgba(255,255,255,0.18)');
-    grd.addColorStop(0.35,'rgba(180,200,255,0.07)');
+    grd.addColorStop(0,   'rgba(255,255,255,0.12)');
+    grd.addColorStop(0.4, 'rgba(180,200,255,0.05)');
     grd.addColorStop(1,   'rgba(0,0,0,0)');
     ctx.fillStyle = grd;
     ctx.fillRect(0, 0, W, H);
-    const wash = ctx.createLinearGradient(mx - W*.3, my - H*.3, mx + W*.3, my + H*.3);
-    wash.addColorStop(0, 'rgba(61,229,192,0.05)');
-    wash.addColorStop(1, 'rgba(74,158,255,0.03)');
+    const wash = ctx.createLinearGradient(mx - W*.2, my - H*.2, mx + W*.3, my + H*.3);
+    wash.addColorStop(0, 'rgba(61,229,192,0.04)');
+    wash.addColorStop(1, 'rgba(74,158,255,0.02)');
     ctx.fillStyle = wash;
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
@@ -629,8 +600,8 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
       cvs.style.height = H + 'px';
     }
     function loop() {
-      smx += (mx - smx) * 0.10;
-      smy += (my - smy) * 0.10;
+      smx += (mx - smx) * 0.1;
+      smy += (my - smy) * 0.1;
       drawGlare(ctx, W, H, smx, smy);
       rafId = requestAnimationFrame(loop);
     }
@@ -659,7 +630,7 @@ tividade e consolidar a ferramenta como o canal oficial de onboarding da empresa
   document.querySelectorAll('.glare-card').forEach(initCard);
 })();
 
-// GRADUAL BLUR EDGES
+// GRADUAL BLUR BORDERS (estético sem interferência no texto)
 function buildGB(el,dir,slices,maxBlur){
   for(let i=0;i<slices;i++){
     const t=(i+1)/slices, c=Math.pow(t,2.5), blur=(c*maxBlur).toFixed(2);
@@ -690,45 +661,6 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// LIQUID HOVER
-(function(){
-  const ft = document.getElementById('ft');
-  if (!ft) return;
-  let raf = null;
-  let targetScale = 0, currentScale = 0;
-  let baseFreqX = 0.018, baseFreqY = 0.025;
-  let time = 0;
-  function animateFilter() {
-    raf = requestAnimationFrame(animateFilter);
-    time += 0.04;
-    currentScale += (targetScale - currentScale) * 0.09;
-    if (currentScale < 0.3 && targetScale === 0) {
-      currentScale = 0;
-      if (raf) cancelAnimationFrame(raf);
-      raf = null;
-      const dm = document.querySelector('#liquid-filter feDisplacementMap');
-      if (dm) dm.setAttribute('scale', '0');
-      return;
-    }
-    const pulse = targetScale > 0 ? Math.sin(time) * 0.003 : 0;
-    ft.setAttribute('baseFrequency', `${(baseFreqX + pulse).toFixed(4)} ${(baseFreqY + pulse * 0.6).toFixed(4)}`);
-    const dm = document.querySelector('#liquid-filter feDisplacementMap');
-    if (dm) dm.setAttribute('scale', (currentScale * 18).toFixed(1));
-  }
-  document.querySelectorAll('.liquid-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-      targetScale = 1;
-      card.classList.add('is-liquid');
-      if (!raf) animateFilter();
-    });
-    card.addEventListener('mouseleave', () => {
-      targetScale = 0;
-      card.classList.remove('is-liquid');
-      if (!raf) animateFilter();
-    });
-  });
-})();
 
 // SKILL BARS
 const skillObserver = new IntersectionObserver(entries => {
